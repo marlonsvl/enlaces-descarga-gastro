@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmpréndeGastro Loja — Descarga la App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yolk:    #F5C518;
+      --saffron: #E8A900;
+      --ember:   #C15C1B;
+      --cream:   #FFF8E7;
+      --espresso:#1A0A00;
+      --smoke:   #4A3728;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--espresso);
+      overflow-x: hidden;
+    }
+
+    /* ── Grain overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.5;
+    }
+
+    /* ── Blob BG ── */
+    .blob-wrap {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 600px; height: 600px; background: var(--yolk);   top: -150px; left: -200px; animation-duration: 20s; }
+    .blob-2 { width: 400px; height: 400px; background: var(--saffron); bottom: 0;  right: -100px; animation-duration: 15s; animation-delay: -5s; }
+    .blob-3 { width: 280px; height: 280px; background: var(--ember);   top: 50%;   left: 55%;    animation-duration: 22s; animation-delay: -10s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    /* ── Page layout ── */
+    .page {
+      position: relative; z-index: 1;
+      min-height: 100svh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 3rem 1.5rem;
+      gap: 2.5rem;
+    }
+
+    /* ── Header mark ── */
+    .brand-mark {
+      display: flex; align-items: center; gap: 0.75rem;
+      animation: fadeUp 0.7s ease both;
+    }
+    .brand-icon {
+      width: 52px; height: 52px;
+      background: var(--espresso);
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 1.6rem;
+      box-shadow: 4px 4px 0 var(--yolk);
+    }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .brand-name span { color: var(--ember); }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      max-width: 540px;
+      animation: fadeUp 0.7s 0.15s ease both;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: var(--yolk);
+      color: var(--espresso);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.85rem;
+      border-radius: 100px;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--espresso);
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--ember);
+      position: relative;
+    }
+    .hero h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0; right: 0;
+      height: 6px;
+      background: var(--yolk);
+      border-radius: 3px;
+      z-index: -1;
+      opacity: 0.7;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--smoke);
+      line-height: 1.6;
+    }
+
+    /* ── Phone mockup ── */
+    .mockup-wrap {
+      position: relative;
+      animation: fadeUp 0.7s 0.28s ease both;
+    }
+    .phone {
+      width: 160px;
+      height: 290px;
+      background: var(--espresso);
+      border-radius: 30px;
+      border: 3px solid #000;
+      box-shadow:
+        8px 12px 0 var(--yolk),
+        12px 16px 0 var(--saffron);
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.5rem;
+    }
+    .phone::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 50%; transform: translateX(-50%);
+      width: 55px; height: 8px;
+      background: #000;
+      border-radius: 100px;
+      z-index: 2;
+    }
+    .phone-screen-emoji { font-size: 2.6rem; }
+    .phone-screen-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--yolk);
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 0 1rem;
+    }
+    /* subtle screen glow */
+    .phone::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(245,197,24,0.18), transparent 70%);
+    }
+    .phone-badge {
+      position: absolute;
+      top: -12px; right: -18px;
+      background: var(--ember);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.55rem;
+      border-radius: 100px;
+      border: 2px solid #fff;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+
+    /* ── Download cards ── */
+    .download-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.7s 0.4s ease both;
+    }
+    .dl-card {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      background: var(--espresso);
+      color: #fff;
+      padding: 0.9rem 1.4rem;
+      border-radius: 18px;
+      text-decoration: none;
+      border: 2.5px solid var(--espresso);
+      box-shadow: 5px 5px 0 var(--yolk);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      min-width: 190px;
+    }
+    .dl-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 var(--yolk);
+    }
+    .dl-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--yolk);
+    }
+    .dl-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .dl-text { line-height: 1.2; }
+    .dl-label {
+      font-size: 0.62rem;
+      font-weight: 400;
+      opacity: 0.6;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .dl-store {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Tagline strip ── */
+    .tagline-strip {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--smoke);
+      animation: fadeUp 0.7s 0.54s ease both;
+    }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--yolk); display: inline-block; }
+
+    /* ── Footer ── */
+    footer {
+      font-size: 0.7rem;
+      color: var(--smoke);
+      opacity: 0.55;
+      letter-spacing: 0.03em;
+      animation: fadeUp 0.7s 0.65s ease both;
+      text-align: center;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Mobile adjustments ── */
+    @media (max-width: 400px) {
+      .dl-card { min-width: unset; width: 100%; }
+      .download-grid { width: 100%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob-wrap">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<main class="page">
+
+  <!-- Brand -->
+  <div class="brand-mark">
+    <div class="brand-icon">🍽️</div>
+    <div class="brand-name">Emprende<br><span>Gastro Loja</span></div>
+  </div>
+
+  <!-- Hero text -->
+  <section class="hero">
+    <div class="eyebrow">✦ Ya disponible</div>
+    <h1>Tu guía de<br>emprendimientos<br><em>gastronómicos</em></h1>
+    <p>Descubre, apoya y conecta con los mejores<br>emprendimientos culinarios de Loja.</p>
+  </section>
+
+  <!-- Phone mockup -->
+  <div class="mockup-wrap">
+    <div class="phone">
+      <div class="phone-screen-emoji">🥘</div>
+      <div class="phone-screen-text">Emprende<br>Gastro Loja</div>
+    </div>
+    <div class="phone-badge">¡Gratis!</div>
+  </div>
+
+  <!-- Download buttons -->
+  <div class="download-grid">
+    <a class="dl-card" href="https://apps.apple.com/us/app/emprendegastroloja/id6757310111" target="_blank" rel="noopener">
+      <div class="dl-icon"></div>
+      <div class="dl-text">
+        <div class="dl-label">Descarga en el</div>
+        <div class="dl-store">App Store</div>
+      </div>
+    </a>
+    <a class="dl-card" href="https://play.google.com/store/apps/details?id=com.loja.emprendegastroloja" target="_blank" rel="noopener">
+      <div class="dl-icon">▶</div>
+      <div class="dl-text">
+        <div class="dl-label">Disponible en</div>
+        <div class="dl-store">Google Play</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Tagline -->
+  <div class="tagline-strip">
+    <span class="dot"></span>
+    Gratis
+    <span class="dot"></span>
+    iOS &amp; Android
+    <span class="dot"></span>
+    Hecho en Loja
+    <span class="dot"></span>
+  </div>
+
+  <footer>© 2025 EmpréndeGastro Loja — Todos los derechos reservados</footer>
+
+</main>
+
+</body>
+</html>
